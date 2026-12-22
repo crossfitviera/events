@@ -1,3 +1,4 @@
+@font-face{font-family:"Alfa Slab";src:url(fonts/alfaslab.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:Luckiest;src:url(fonts/luckiest.woff2);ascent-override:90%;descent-override:17%;line-gap-override:0%;font-weight:400 700;font-display:swap}
 @font-face{font-family:Saira;src:url(fonts/saira.woff2);font-weight:700;font-stretch:50% 200%;font-display:swap}
 @font-face{font-family:Anton;src:url(fonts/anton.ttf);font-display:swap}
@@ -105,3 +106,6 @@ a:active,button:active{opacity:.65}
 .themed .ogrid h4{font-size:17px;font-weight:700}.themed .ogrid p{font-size:15px}
 .themed .ogrid article{padding:14px 12px}
 .headed .moves li{grid-template-columns:104px 1fr}
+.sides{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:22px;max-width:640px;font-family:var(--t-head,Anton),sans-serif;text-align:center}
+.sides b{color:#fff;border:3px solid #fff;border-radius:8px;padding:16px 8px;font-size:clamp(19px,5.4vw,28px);line-height:1.15;font-weight:400}
+.sides i{font-style:normal;color:var(--hi);font-size:22px}

@@ -114,12 +114,16 @@ const EVENTS = [
 
 {id:"stars-vs-stripes",
  name:"Stars vs Stripes",
+ image:"img/stars-vs-stripes/main.webp", thumb:"img/stars-vs-stripes/square.webp", imageHasName:true,
+ imageAlt:"Stars vs Stripes. Uncle Sam points at you between a blue eagle for Team Stars and a red eagle for Team Stripes.",
+ theme:{bg:"#0A1A3C", accent:"#C8202F", accent2:"#FFFFFF", text:"#FFFFFF", hi:"#FFC845", pattern:"img/stars-vs-stripes/pattern.webp", font:"Montserrat", head:"Alfa Slab"},
+ sides:[{name:"Team Stars", color:"#1B3F9C"}, {name:"Team Stripes", color:"#C8202F"}],
  date:"2027-07-03",
  time:"8:30 AM",
  checkIn:"8:00 AM",
  place:"CrossFit Viera",
  team:"3-person teams",
- about:"Get ready to celebrate America's birthday with sweat, grit, and glory at our Stars vs. Stripes CrossFit Event! Show your American spirit, honor the land of the free, and prove your team has what it takes to dominate!",
+ about:"Get ready to celebrate America's birthday with sweat, grit, and glory at our Stars vs Stripes CrossFit Event! Show your American spirit, honor the land of the free, and prove your team has what it takes to dominate!",
  how:["Form a team of three and sign up together.", "We'll place your trio on a super team: Team Stars (Blue) or Team Stripes (Red).", "Compete for ultimate bragging rights in a patriotic clash that'll light up the gym like fireworks!"],
  workoutsHidden:true},
 
