@@ -1,0 +1,160 @@
+/* ALL EVENT CONTENT LIVES IN THIS FILE. The other files are only the look.
+
+Add an event by adding one block to EVENTS. Only id, name and date are needed;
+any section left out simply does not show, so details can be added over time.
+
+{ id:'short-name', name:'Event name',
+  date:'2027-04-10',            // or month:'2027-04' while the day is undecided
+  time:'8:00 AM', checkIn:'7:30 AM', place:'CrossFit Viera', team:'Teams of 4',
+  image:'img/event.jpg', about:'Short description.',
+  matt:{title:'Message from Matt', file:'video/name.mp4', poster:'video/name.jpg', text:'...'},
+  workouts:[{name:'Workout 1', format:'20-min AMRAP', cap:'20:00',
+    moves:[{n:'20', move:'Burpees', note:'Over the bar'}],
+    notes:'How it runs', scaling:['...'], standards:['...'],
+    videos:[{title:'Burpee standard', file:'video/name.mp4', poster:'video/name.jpg'}]}],
+  workoutsHidden:true,          // shows "Workouts coming soon"
+  course:{distance:'5 miles', image:'img/course.jpg', steps:['...'], videos:[...]},
+  bring:['Water','Bike helmet'] }
+
+A video uses file:'video/name.mp4', poster:'video/name.jpg' and plays in the page. */
+const YEAR = 2027;
+const EMBED_YOUTUBE = false; // turn on once the app is on its own web address
+const SHOW_SAMPLE = false; // turn off before athletes get the app
+const EVENTS = [
+{id:"shield",
+ name:"SHIELD",
+ date:"2027-02-06",
+ time:"8:30 AM",
+ checkIn:"8:30 AM",
+ place:"CrossFit Viera",
+ team:"2-person teams, co-ed is fine",
+ about:"Join us for SHIELD, the CFV CrossFit event dedicated to recognizing and supporting our local First Responders! Your participation helps us support our local First Responders and their families. Let's give back to those who risk it all for us daily.",
+ workoutsHidden:true},
+
+{id:"crossfit-open",
+ name:"CrossFit Open",
+ date:"2027-02-17",
+ endDate:"2027-03-08",
+ dateText:"February 17 to March 8",
+ time:"Every Friday",
+ place:"CrossFit Viera",
+ about:"The CrossFit Open is a three-week, worldwide fitness competition that brings athletes of all skill levels together to challenge themselves, celebrate their progress, and be part of the global CrossFit community.",
+ workoutsHidden:true},
+
+{id:"eggmazing-race",
+ name:"Eggmazing Race",
+ date:"2027-03-27",
+ time:"8:00, 8:10, 8:20 and 8:30 AM",
+ timeLabel:"Start times",
+ checkIn:"7:45 AM",
+ place:"Starts at CrossFit Viera, then a bike ride around Viera",
+ team:"3-person teams",
+ about:"Gather your teammates to kick off spring and take on the Eggmazing Race! 4 events and a 12-mile bike ride.",
+ workoutsHidden:true,
+ course:{"distance": "12-mile bike ride around Viera", "text": "Course map and ride-through video coming soon."}},
+
+{id:"method-games",
+ name:"Method Games",
+ month:"2027-04",
+ dateText:"April 10 or 17, to be confirmed",
+ time:"7:30 AM",
+ checkIn:"7:30 AM",
+ place:"CrossFit Viera",
+ team:"3-person teams, same sex",
+ about:"A one-day team competition that celebrates the season, our fitness, and our community, with Maverick CrossFit joining us.\n\nTrain together.\nTest honestly.\nCelebrate the work.",
+ workoutsHidden:true},
+
+{id:"murph",
+ name:"Murph",
+ date:"2027-05-29",
+ time:"7:30 AM",
+ checkIn:"7:00 AM",
+ place:"CrossFit Viera",
+ about:"Murph is a CrossFit Hero workout performed on Memorial Day/weekend to honor Navy SEAL Lt. Michael Murphy and all those who have made the ultimate sacrifice in service to our country.",
+ workoutsHidden:true},
+
+{id:"beach-workout",
+ name:"Beach Workout",
+ date:"2027-06-12",
+ time:"8:00 AM",
+ checkIn:"8:00 AM",
+ place:"Patrick Space Force Base \"Beach House\"",
+ team:"3-person teams",
+ about:"Grab your team of 3 and take on the sand and water in this fun CrossFit workout. Beach party festivities follow the workout, so bring some games, drinks and the family!",
+ workoutsHidden:true},
+
+{id:"stars-vs-stripes",
+ name:"Stars vs Stripes",
+ date:"2027-07-03",
+ time:"8:30 AM",
+ checkIn:"8:00 AM",
+ place:"CrossFit Viera",
+ team:"3-person teams",
+ about:"Get ready to celebrate America's birthday with sweat, grit, and glory at our Stars vs. Stripes CrossFit Event! Show your American spirit, honor the land of the free, and prove your team has what it takes to dominate!",
+ how:["Form a team of three and sign up together.", "We'll place your trio on a super team: Team Stars (Blue) or Team Stripes (Red).", "Compete for ultimate bragging rights in a patriotic clash that'll light up the gym like fireworks!"],
+ workoutsHidden:true},
+
+{id:"labor-day-workout",
+ name:"Labor Day Workout",
+ date:"2027-09-04",
+ time:"8:30 AM",
+ checkIn:"8:00 AM",
+ place:"CrossFit Viera",
+ team:"3-person teams",
+ about:"HARD WORK IS COMING! Grab two people you want to suffer and have some fun with and get your team together!",
+ workoutsHidden:true},
+
+{id:"halloween-workout",
+ name:"Halloween Workout",
+ date:"2027-10-23",
+ time:"6:30 PM",
+ checkIn:"6:00 PM",
+ place:"CrossFit Viera",
+ team:"3-person teams",
+ about:"Come enjoy the ghostly evening with teammates and friends and see what CFV has put together for a Halloween workout thrill! Costumes required! Halloween block party follows the workout, so come prepared for a night of fun.",
+ workoutsHidden:true},
+
+{id:"friendsgiving",
+ name:"Friendsgiving",
+ date:"2027-11-13",
+ time:"6:00 PM",
+ place:"CrossFit Viera",
+ about:"Come enjoy the transformation of CrossFit Viera into a warm evening of giving thanks to this amazing community. Sign-up sheets will be at the desk for food to bring for all."},
+
+{id:"winter-workout",
+ name:"Winter Workout",
+ date:"2027-12-11",
+ time:"8:30 AM",
+ checkIn:"8:00 AM",
+ place:"CrossFit Viera",
+ team:"3-person teams",
+ about:"Let's wrap up the final event of the year with some holiday cheer!",
+ workoutsHidden:true},
+
+{id:"christmas-party",
+ name:"CFV's Christmas Party!",
+ date:"2027-12-18",
+ time:"Evening, time to be announced",
+ place:"To be announced",
+ about:"A night to gather away from the gym and workouts. Let's trade in the workout clothes for something a bit more fancy. Come out and enjoy some drinks and great company and celebrate everything we've accomplished in 2027!"}
+];
+
+/* Layout example only. Not a real event. Delete once real events are in. */
+const SAMPLE = {
+  id:'sample', sample:true, name:'Your event name', dateText:'Day and date', time:'Start time', checkIn:'Check-in time',
+  place:'Location', team:'Team size',
+  about:'A short description of the event goes here: what it is, who it is for and what makes it fun.',
+  matt:{title:'Message from Matt', text:'Your personal video plays right here. This is a 6-second test clip.', file:'video/test.mp4', poster:'video/test.jpg'},
+  workouts:[
+    {name:'Workout 1', format:'20-min AMRAP', cap:'20:00',
+     moves:[{n:'60',move:'Calorie bike',note:'Split as needed'},{n:'40',move:'Wall balls',note:'20 / 14 lb'},{n:'20',move:'Synchro burpees'}],
+     notes:'One partner works while the other rests. Switch any time.',
+     scaling:['Lighter wall ball or lower target','Step-back burpees'],
+     standards:['Wall ball: hips below knees, ball hits the target','Burpee: chests touch the floor together'],
+     videos:[{title:'Wall ball standard'},{title:'Synchro burpee standard'}]},
+    {name:'Workout 2', format:'For time', cap:'12:00',
+     moves:[{n:'400m',move:'Run',note:'Together'},{n:'50',move:'Kettlebell swings',note:'53 / 35 lb'},{n:'400m',move:'Run',note:'Together'}],
+     scaling:['Row 500m in place of each run'], videos:[{title:'Kettlebell swing standard'}]}],
+  course:{distance:'Total distance', steps:['Start point','Each turn, in order','Finish line'], videos:[{title:'Ride-through of the course'}]},
+  bring:['Water','Bike and helmet, if there is a ride','Your team']
+};

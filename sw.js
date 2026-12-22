@@ -1,0 +1,12 @@
+// Always shows the newest version; falls back to a saved copy with no signal. Videos are not saved.
+const C='cfv-1',CORE=['./','index.html','style.css','events.js','app.js','manifest.json','img/badge.png','img/wide.png','img/icon-192.png','fonts/anton.ttf','fonts/oswald.ttf','fonts/stencil.ttf'];
+addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)))});
+addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==C)await caches.delete(k);await clients.claim()})()));
+addEventListener('fetch',e=>{
+  const r=e.request,u=new URL(r.url);
+  if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||/\.(mp4|webm)$/.test(u.pathname))return;
+  e.respondWith((async()=>{
+    try{const q=r.mode==='navigate'?await fetch(r):await fetch(r,{cache:'no-cache'});if(q.ok){const c=q.clone();e.waitUntil(caches.open(C).then(k=>k.put(r,c)))}return q}
+    catch{return await caches.match(r,{ignoreSearch:true})||(r.mode==='navigate'&&await caches.match('./'))||Response.error()}
+  })());
+});
