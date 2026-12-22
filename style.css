@@ -1,3 +1,6 @@
+@font-face{font-family:PlayfairItalic;src:url(fonts/playfair-italic.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Playfair;src:url(fonts/playfair.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2);font-weight:400 900;font-display:swap}
 @font-face{font-family:Amatic;src:url(fonts/amatic.woff2);font-weight:400 700;size-adjust:140%;font-display:swap}
 @font-face{font-family:"Special Elite";src:url(fonts/specialelite.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:"Alfa Slab";src:url(fonts/alfaslab.woff2);font-weight:400 700;font-display:swap}
@@ -114,3 +117,8 @@ a:active,button:active{opacity:.65}
 .headed .wod .f+p{margin-top:8px}.headed h2+p{margin-top:12px}
 .caution .top::after,.caution footer::before{height:10px;background:repeating-linear-gradient(-45deg,#FFC21A 0 12px,#131417 12px 24px)}
 .caution footer{padding-top:44px}
+.labeled{font-variant-numeric:lining-nums}
+.labeled .top a,.labeled .top button,.labeled .facts dt,.labeled .facts>div:not(.w) dd{font-family:var(--t-label),serif}
+.labeled .facts dt{font-weight:600;font-size:14px;opacity:.9}.labeled .facts .w dd{font-weight:500}
+.labeled .about{font-size:18px;line-height:1.6}
+.labeled .facts>div:not(.w){border-width:1px}.labeled .top::after,.labeled footer::before{height:1px;background:var(--t-accent)}

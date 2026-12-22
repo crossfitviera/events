@@ -155,6 +155,9 @@ const EVENTS = [
 
 {id:"friendsgiving",
  name:"Friendsgiving",
+ image:"img/friendsgiving/main.webp", thumb:"img/friendsgiving/square.webp", imageHasName:true,
+ imageAlt:"Friendsgiving. Gather. Give thanks. Community. Cream and orange pumpkins with maple leaves, eucalyptus and gold berries.",
+ theme:{bg:"#0F1712", accent:"#D9B36A", accent2:"#B5602A", text:"#F6E9D7", hi:"#D9B36A", pattern:"img/friendsgiving/pattern.webp", font:"Playfair", head:"PlayfairItalic", label:"Cinzel"},
  date:"2027-11-13",
  time:"6:00 PM",
  place:"CrossFit Viera",
