@@ -48,6 +48,9 @@ const EVENTS = [
 
 {id:"eggmazing-race",
  name:"Eggmazing Race",
+ image:"img/eggmazing-race/main.webp", thumb:"img/eggmazing-race/square.webp", imageHasName:true,
+ imageAlt:"Eggmazing Race. Teams of 3, 4 events and a 12-mile bike ride. Three riders cross a hilltop at sunrise below the egg logo.",
+ theme:{bg:"#0A0A3C", accent:"#FFD23F", accent2:"#B6E01E", text:"#FFFFFF", pattern:"img/eggmazing-race/pattern.webp", font:"Montserrat"},
  date:"2027-03-27",
  time:"8:00, 8:10, 8:20 and 8:30 AM",
  timeLabel:"Start times",
