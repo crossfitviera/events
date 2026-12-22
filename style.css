@@ -1,5 +1,6 @@
 @font-face{font-family:Anton;src:url(fonts/anton.ttf);font-display:swap}
 @font-face{font-family:Oswald;src:url(fonts/oswald.ttf);font-weight:200 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Stencil;src:url(fonts/stencil.ttf);font-display:swap}
 :root{color-scheme:light;--ink:#231f20;--ink2:#312c2d;--green:#3ab54a;--hi:#4fd469;--paper:#fff;--mute:#5f5856;--line:#dcd8d5}
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +26,7 @@ header,.band,footer{padding-inline:max(5vw,16px)}
 .year>li{display:grid;grid-template-columns:92px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:12px 0;align-items:center;min-height:68px}
 .year .m{font:400 34px/1 Stencil,Anton,sans-serif}.year .open .m{color:#8b8481}.year .open span{color:var(--mute)}
 .ev{display:flex;gap:14px;align-items:center;min-height:52px;text-decoration:none;padding:4px 0}
-.ev img{width:72px;height:72px;object-fit:cover}.ev strong{display:block;font-size:22px;line-height:1.2}.ev::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;border:solid var(--green);border-width:4px 4px 0 0;transform:rotate(45deg);margin-right:6px}
+.ev img{width:72px;height:72px;object-fit:cover;flex:none}.ev strong{display:block;font-size:22px;line-height:1.2}.ev::after{content:"";margin-left:auto;flex:none;width:11px;height:11px;border:solid var(--green);border-width:4px 4px 0 0;transform:rotate(45deg);margin-right:6px}
 .past{opacity:.6}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:var(--ink);color:#fff;font-weight:600;font-size:18px;text-decoration:none;margin-top:18px}
 .note{background:var(--hi);padding:12px max(5vw,16px);font-weight:500}
@@ -68,3 +69,23 @@ a:active,button:active{opacity:.65}
 .top button,.ev,.btn{-webkit-user-select:none;user-select:none}
 @media(prefers-reduced-motion:no-preference){.fwd>:not(nav){animation:fwd .24s ease-out}.back>*{animation:back .24s ease-out}
 @keyframes fwd{from{transform:translateX(36px);opacity:0}}@keyframes back{from{transform:translateX(-36px);opacity:0}}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nx{width:clamp(84px,22vw,120px);height:auto;flex:none}
+/* Event themes: colors, font and background come from each event's theme in events.js */
+.themed{--ink:var(--t-bg);--ink2:color-mix(in srgb,var(--t-text) 9%,var(--t-bg));--green:var(--t-accent);--hi:color-mix(in srgb,var(--t-accent) 82%,var(--t-text));--paper:var(--t-bg);--edge:linear-gradient(90deg,var(--t-accent),var(--t-accent2));
+ color:var(--t-text);font-family:var(--t-face,Oswald),Oswald,sans-serif;font-weight:500;font-size:16px;isolation:isolate;min-height:100vh}
+.themed::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--t-bg) var(--t-pattern,none) center/cover no-repeat}
+.themed .band{background:none;color:var(--t-text);position:relative}
+.themed .band+.band::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--edge)}
+.themed .top{border:0;color:var(--t-text)}.themed .top::after{content:"";display:block;height:4px;background:var(--edge)}
+.themed .top a,.themed .top button{font-family:inherit;font-weight:700;font-size:15px;color:var(--t-text)}
+.themed .facts dt{color:inherit;opacity:.8}.themed .facts dd{font-size:19px;font-weight:700}
+.themed .facts .w dd{color:var(--t-text);font-weight:400;font-size:clamp(36px,8vw,52px)}
+.themed .facts>div:not(.w){border-top:3px solid var(--t-accent);padding-top:8px}.themed .facts>div:nth-child(odd):not(.w){border-color:var(--t-accent2)}
+.themed .wod{background:color-mix(in srgb,var(--t-bg) 78%,transparent);border:2px solid var(--t-accent2);color:var(--t-text)}
+.themed .moves strong{font-size:20px;font-weight:700}.themed .moves span span{color:inherit;opacity:.85}.themed .moves li{border-color:color-mix(in srgb,var(--t-text) 25%,transparent)}
+.themed .steps li{font-size:17px}.themed .slot{border-color:var(--t-accent2)}
+.themed footer{border:0;position:relative;color:inherit}.themed footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--edge)}
+.art .pic{background:none}
+@media(max-width:640px){.art{padding:0 0 32px!important}.art .poster{gap:8px}.art .poster .pic{aspect-ratio:4/5}.art .poster .pic img.full{width:100%}.art .poster>div:last-child{padding-inline:max(5vw,16px)}.art .facts{margin-top:8px}}
+.facts dd{text-wrap:balance}

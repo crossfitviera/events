@@ -26,10 +26,10 @@ ${w.notes?`<p>${esc(w.notes)}</p>`:''}${w.scaling?`<h4>Scaling options</h4>${lis
 function home(){
   const nx=evs.find(e=>!past(e)),d=nx&&day(nx),left=d?Math.max(0,Math.round((d-today)/864e5)):null;
   return `<header class="dark hero"><div class="in"><div><h1>${YEAR} events</h1><p>Dates, workouts, courses and videos for every CrossFit Viera event.</p></div><img src="img/badge.png" alt="CrossFit Viera" width="900" height="1104"></div></header>
-<section class="band green next">${nx?`<a class="in" href="#${esc(nx.id)}"><div><p>Next up</p><h2>${esc(nx.name)}</h2><p>${esc(when(nx))}${nx.time?', '+esc(nx.time):''}</p></div>${left!=null?`<div class="count"><b>${left||(nx.endDate?'Now':'Today')}</b>${left?(left==1?'day to go':'days to go'):''}</div>`:''}</a>`
+<section class="band green next">${nx?`<a class="in" href="#${esc(nx.id)}">${nx.thumb?`<img class="nx" src="${esc(nx.thumb)}" alt="" width="120" height="120">`:''}<div><p>Next up</p><h2>${esc(nx.name)}</h2><p>${esc(when(nx))}${nx.time?', '+esc(nx.time):''}</p></div>${left!=null?`<div class="count"><b>${left||(nx.endDate?'Now':'Today')}</b>${left?(left==1?'day to go':'days to go'):''}</div>`:''}</a>`
   :`<div class="in"><div><h2>The ${YEAR} lineup is on its way</h2><p>Events will show up here as they are announced.</p></div></div>`}</section>
 <main class="band"><div class="in"><h2>The year</h2><ul class="year">${M.map((m,i)=>{const a=evs.filter(e=>mon(e)==i);
-  return `<li class="${a.length?'':'open'}"><span class="m">${m.slice(0,3)}</span><div>${a.map(e=>`<a class="ev ${past(e)?'past':''}" href="#${esc(e.id)}">${e.image?`<img src="${esc(e.image)}" alt="">`:''}<span><strong>${esc(e.name)}</strong>${esc(when(e))}${e.time?', '+esc(e.time):''}</span></a>`).join('')||'<span>Nothing scheduled</span>'}</div></li>`}).join('')}</ul>
+  return `<li class="${a.length?'':'open'}"><span class="m">${m.slice(0,3)}</span><div>${a.map(e=>`<a class="ev ${past(e)?'past':''}" href="#${esc(e.id)}">${e.thumb||e.image?`<img src="${esc(e.thumb||e.image)}" alt="" width="72" height="72">`:''}<span><strong>${esc(e.name)}</strong>${esc(when(e))}${e.time?', '+esc(e.time):''}</span></a>`).join('')||'<span>Nothing scheduled</span>'}</div></li>`}).join('')}</ul>
 ${!SHOW_SAMPLE?'':'<a class="btn" href="#sample">See a sample event page</a>'}</div></main>${foot()}`;
 }
 const foot=()=>`<footer><div class="in"><img src="img/wide.png" alt="CrossFit Viera"><p>Sign up for events at the gym. Ask any coach.</p>${top===self&&!matchMedia('(display-mode:standalone)').matches?`<details><summary>Save this app to your home screen</summary><p>iPhone: open in Safari, tap Share, then Add to Home Screen.</p><p>Android: open in Chrome, tap the menu, then Add to Home screen.</p></details>`:''}</div></footer>`;
@@ -40,8 +40,8 @@ function event(e){
   const f=[['Date',when(e),'w'],[e.timeLabel||'Start',e.time],['Check-in',e.checkIn],['Where',e.place],['Teams',e.team]].filter(x=>x[1]);
   return `<nav class="top" aria-label="Event sections"><div class="in" style="padding-inline:max(5vw,16px)"><a href="#home">All events</a>${tabs.map(t=>`<button type="button" data-go="${t[0]}">${t[1]}</button>`).join('')}</div></nav>
 ${e.sample?'<p class="note">Sample page showing the layout. All details and workouts here are examples.</p>':''}
-<header class="band dark" id="s-info"><div class="in poster"><div class="pic">${e.image?`<img class="full" src="${esc(e.image)}" alt="${esc(e.name)}">`:'<img src="img/wide.png" alt="CrossFit Viera">'}</div>
-<div><h1>${esc(e.name)}</h1><dl class="facts">${f.map(x=>`<div class="${x[2]||''}"><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>${e.about?`<p class="about">${esc(e.about)}</p>`:''}</div></div></header>
+<header class="band dark ${e.image?'art':''}" id="s-info"><div class="in poster"><div class="pic">${e.image?`<img class="full" src="${esc(e.image)}" alt="${esc(e.imageAlt||e.name)}">`:'<img src="img/wide.png" alt="CrossFit Viera">'}</div>
+<div><h1 class="${e.imageHasName?'sr':''}">${esc(e.name)}</h1><dl class="facts">${f.map(x=>`<div class="${x[2]||''}"><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>${e.about?`<p class="about">${esc(e.about)}</p>`:''}</div></div></header>
 ${e.how?`<section class="band green"><div class="in"><h2>How it works</h2>${list(e.how,'ol','steps')}</div></section>`:''}
 ${e.matt?`<section class="band green"><div class="in"><h2>${esc(e.matt.title)}</h2>${e.matt.text?`<p>${esc(e.matt.text)}</p>`:''}${vids([{...e.matt,title:''}])}</div></section>`:''}
 ${hasW?`<section class="band" id="s-workouts"><div class="in"><h2>Workouts</h2>${e.workoutsHidden?'<p>Workouts coming soon. Check back here.</p>':e.workouts.map(wod).join('')}</div></section>`:''}
@@ -53,7 +53,10 @@ function route(){
   const id=location.hash.slice(1),e=[...evs,...(SHOW_SAMPLE?[SAMPLE]:[])].find(x=>x.id===id);
   if(shown==='home'&&e)homeY=lastY;
   root.innerHTML=e?event(e):home();
-  root.className='';void root.offsetWidth;root.className=shown===null?'':e?'fwd':'back';
+  const th=e?.theme;root.removeAttribute('style');
+  if(th)for(const[k,v]of Object.entries({bg:th.bg,accent:th.accent,accent2:th.accent2||th.accent,text:th.text,pattern:th.pattern&&`url("${new URL(th.pattern,location.href.split('#')[0])}")`,face:th.font}))if(v)root.style.setProperty('--t-'+k,v);
+  document.body.style.background=th?th.bg:'';document.querySelector('meta[name=theme-color]').content=th?th.bg:'#231f20';
+  const base=th?'themed ':'';root.className=base;void root.offsetWidth;root.className=base+(shown===null?'':e?'fwd':'back');
   shown=e?'event':'home';scrollTo(0,e?0:homeY);
 }
 root.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)document.getElementById('s-'+b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});

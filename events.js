@@ -6,7 +6,9 @@ any section left out simply does not show, so details can be added over time.
 { id:'short-name', name:'Event name',
   date:'2027-04-10',            // or month:'2027-04' while the day is undecided
   time:'8:00 AM', checkIn:'7:30 AM', place:'CrossFit Viera', team:'Teams of 4',
-  image:'img/event.jpg', about:'Short description.',
+  image:'img/event/main.webp', thumb:'img/event/square.webp',
+  imageHasName:true,            // artwork already shows the event name
+  theme:{bg:'#05060A', accent:'#FF2A3C', accent2:'#2A78FF', text:'#FFFFFF', pattern:'img/event/pattern.webp', font:'Montserrat'}, about:'Short description.',
   matt:{title:'Message from Matt', file:'video/name.mp4', poster:'video/name.jpg', text:'...'},
   workouts:[{name:'Workout 1', format:'20-min AMRAP', cap:'20:00',
     moves:[{n:'20', move:'Burpees', note:'Over the bar'}],
@@ -23,6 +25,9 @@ const SHOW_SAMPLE = false; // turn off before athletes get the app
 const EVENTS = [
 {id:"shield",
  name:"SHIELD",
+ image:"img/shield/main.webp", thumb:"img/shield/square.webp", imageHasName:true,
+ imageAlt:"SHIELD. Honoring First Responders and their families. A shield edged in red and blue light with an American flag inside.",
+ theme:{bg:"#05060A", accent:"#FF2A3C", accent2:"#2A78FF", text:"#FFFFFF", pattern:"img/shield/pattern.webp", font:"Montserrat"},
  date:"2027-02-06",
  time:"8:30 AM",
  checkIn:"8:30 AM",
