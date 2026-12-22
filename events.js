@@ -165,6 +165,9 @@ const EVENTS = [
 
 {id:"winter-workout",
  name:"Winter Workout",
+ image:"img/winter-workout/main.webp", thumb:"img/winter-workout/square.webp", imageHasName:true,
+ imageAlt:"Winter Workout. Teams of 3. Grab your 2 elves. Santa pushes a sleigh through the snow while two reindeer relax in it, one in sunglasses and one with a hot drink.",
+ theme:{bg:"#0D3D69", accent:"#B3202A", accent2:"#BCD9EE", text:"#FFFFFF", hi:"#BCD9EE", pattern:"img/winter-workout/pattern.webp", font:"Montserrat", head:"Alfa Slab"},
  date:"2027-12-11",
  time:"8:30 AM",
  checkIn:"8:00 AM",
