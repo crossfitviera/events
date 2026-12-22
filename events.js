@@ -178,6 +178,9 @@ const EVENTS = [
 
 {id:"christmas-party",
  name:"CFV's Christmas Party!",
+ image:"img/christmas-party/main.webp", thumb:"img/christmas-party/square.webp", imageHasName:true,
+ imageAlt:"CFV's Christmas Party! Dress up. Celebrate. Cheers to us. A gold Art Deco Christmas tree with red ornaments between two champagne glasses.",
+ theme:{bg:"#000000", accent:"#E8C98A", accent2:"#99222B", text:"#FFF6E3", hi:"#E8C98A", pattern:"img/christmas-party/pattern.webp", font:"Playfair", head:"Limelight", label:"Cinzel", logo:"img/christmas-party/cfv-gold.webp"},
  date:"2027-12-18",
  time:"Evening, time to be announced",
  place:"To be announced",

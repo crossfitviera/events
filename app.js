@@ -34,7 +34,7 @@ function home(){
   return `<li class="${a.length?'':'open'}"><span class="m">${m.slice(0,3)}</span><div>${a.map(e=>`<a class="ev ${past(e)?'past':''}" href="#${esc(e.id)}">${e.thumb||e.image?`<img src="${esc(e.thumb||e.image)}" alt="" width="72" height="72">`:''}<span><strong>${esc(e.name)}</strong>${esc(when(e))}${e.time?', '+esc(e.time):''}</span></a>`).join('')||'<span>Nothing scheduled</span>'}</div></li>`}).join('')}</ul>
 ${!SHOW_SAMPLE?'':'<a class="btn" href="#sample">See a sample event page</a>'}</div></main>${foot()}`;
 }
-const foot=()=>`<footer><div class="in"><img src="img/wide.png" alt="CrossFit Viera"><p>Sign up for events at the gym. Ask any coach.</p>${top===self&&!matchMedia('(display-mode:standalone)').matches?`<details><summary>Save this app to your home screen</summary><p>iPhone: open in Safari, tap Share, then Add to Home Screen.</p><p>Android: open in Chrome, tap the menu, then Add to Home screen.</p></details>`:''}</div></footer>`;
+const foot=e=>`<footer><div class="in"><img src="${e?.theme?.logo||'img/wide.png'}" alt="CrossFit Viera"><p>Sign up for events at the gym. Ask any coach.</p>${top===self&&!matchMedia('(display-mode:standalone)').matches?`<details><summary>Save this app to your home screen</summary><p>iPhone: open in Safari, tap Share, then Add to Home Screen.</p><p>Android: open in Chrome, tap the menu, then Add to Home screen.</p></details>`:''}</div></footer>`;
 
 function event(e){
   const c=e.course,hasW=e.workouts?.length||e.workoutsHidden;
@@ -48,7 +48,7 @@ ${e.how?`<section class="band green"><div class="in"><h2>How it works</h2>${list
 ${e.matt?`<section class="band green"><div class="in"><h2>${esc(e.matt.title)}</h2>${e.matt.text?`<p>${esc(e.matt.text)}</p>`:''}${vids([{...e.matt,title:''}])}</div></section>`:''}
 ${hasW?`<section class="band" id="s-workouts"><div class="in"><h2>Workouts</h2>${e.workoutsHidden?'<p>Workouts coming soon. Check back here.</p>':e.workouts.map(wod).join('')+(e.options||[]).map(opts).join('')}</div></section>`:''}
 ${c?`<section class="band green" id="s-course"><div class="in"><h2>The course</h2>${c.distance?`<h3>${esc(c.distance)}</h3>`:''}${c.image?`<img class="course" src="${esc(c.image)}" alt="Course map">`:e.sample?'<div class="slot">Your course map goes here</div>':''}${c.text?`<p>${esc(c.text)}</p>`:''}${c.steps?list(c.steps,'ol','steps'):''}${vids(c.videos)}</div></section>`:''}
-${e.bring?`<section class="band" id="s-bring"><div class="in"><h2>What to bring</h2>${list(e.bring,'ul','steps')}</div></section>`:''}${foot()}`;
+${e.bring?`<section class="band" id="s-bring"><div class="in"><h2>What to bring</h2>${list(e.bring,'ul','steps')}</div></section>`:''}${foot(e)}`;
 }
 let homeY=0,shown=null;
 function route(){
