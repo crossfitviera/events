@@ -139,6 +139,9 @@ const EVENTS = [
 
 {id:"halloween-workout",
  name:"Halloween Workout",
+ image:"img/halloween-workout/main.webp", thumb:"img/halloween-workout/square.webp", imageHasName:true,
+ imageAlt:"Halloween Workout takes over CFV's new home. Costumes required. Block party to follow. A dark figure with a distorted face presses its hands against wet glass.",
+ theme:{bg:"#050608", accent:"#8FE0A8", accent2:"#9DB8A8", text:"#E9EFEA", hi:"#8FE0A8", pattern:"img/halloween-workout/pattern.webp", font:"Special Elite", head:"Amatic"},
  date:"2027-10-23",
  time:"6:30 PM",
  checkIn:"6:00 PM",

@@ -1,3 +1,5 @@
+@font-face{font-family:Amatic;src:url(fonts/amatic.woff2);font-weight:400 700;size-adjust:140%;font-display:swap}
+@font-face{font-family:"Special Elite";src:url(fonts/specialelite.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:"Alfa Slab";src:url(fonts/alfaslab.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:Luckiest;src:url(fonts/luckiest.woff2);ascent-override:90%;descent-override:17%;line-gap-override:0%;font-weight:400 700;font-display:swap}
 @font-face{font-family:Saira;src:url(fonts/saira.woff2);font-weight:700;font-stretch:50% 200%;font-display:swap}
@@ -109,3 +111,4 @@ a:active,button:active{opacity:.65}
 .sides{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:22px;max-width:640px;font-family:var(--t-head,Anton),sans-serif;text-align:center}
 .sides b{color:#fff;border:3px solid #fff;border-radius:8px;padding:16px 8px;font-size:clamp(19px,5.4vw,28px);line-height:1.15;font-weight:400}
 .sides i{font-style:normal;color:var(--hi);font-size:22px}
+.headed .wod .f+p{margin-top:8px}.headed h2+p{margin-top:12px}
