@@ -56,7 +56,7 @@ function route(){
   if(shown==='home'&&e)homeY=lastY;
   root.innerHTML=e?event(e):home();
   const th=e?.theme;root.removeAttribute('style');
-  if(th)for(const[k,v]of Object.entries({bg:th.bg,accent:th.accent,accent2:th.accent2||th.accent,text:th.text,pattern:th.pattern&&`url("${new URL(th.pattern,location.href.split('#')[0])}")`,face:th.font,hi:th.hi,card:th.card,cardline:th.cardline,head:th.head}))if(v)root.style.setProperty('--t-'+k,v);
+  if(th)for(const[k,v]of Object.entries({bg:th.bg,accent:th.accent,accent2:th.accent2||th.accent,text:th.text,pattern:th.pattern&&`url("${new URL(th.pattern,location.href.split('#')[0])}")`,face:th.font,hi:th.hi,card:th.card,cardline:th.cardline,head:th.head,case:th.case}))if(v)root.style.setProperty('--t-'+k,v);
   document.body.style.background=th?th.bg:'';document.querySelector('meta[name=theme-color]').content=th?th.bg:'#231f20';
   const base=th?'themed '+(th.head?'headed ':''):'';root.className=base;void root.offsetWidth;root.className=base+(shown===null?'':e?'fwd':'back');
   shown=e?'event':'home';scrollTo(0,e?0:homeY);

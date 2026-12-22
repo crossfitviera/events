@@ -101,6 +101,9 @@ const EVENTS = [
 
 {id:"beach-workout",
  name:"Beach Workout",
+ image:"img/beach-workout/main.webp", thumb:"img/beach-workout/square.webp", imageHasName:true,
+ imageAlt:"Beach Workout. Fun in the Sun, Sand and Water! A cartoon shark, turtle and octopus work out on the beach.",
+ theme:{bg:"#0B2545", accent:"#FFC93C", accent2:"#12A5B0", text:"#FFFFFF", pattern:"img/beach-workout/pattern.webp", font:"Montserrat", head:"Luckiest", case:"uppercase"},
  date:"2027-06-12",
  time:"8:00 AM",
  checkIn:"8:00 AM",

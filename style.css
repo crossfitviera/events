@@ -1,3 +1,4 @@
+@font-face{font-family:Luckiest;src:url(fonts/luckiest.woff2);ascent-override:90%;descent-override:17%;line-gap-override:0%;font-weight:400 700;font-display:swap}
 @font-face{font-family:Saira;src:url(fonts/saira.woff2);font-weight:700;font-stretch:50% 200%;font-display:swap}
 @font-face{font-family:Anton;src:url(fonts/anton.ttf);font-display:swap}
 @font-face{font-family:Oswald;src:url(fonts/oswald.ttf);font-weight:200 700;font-display:swap}
@@ -97,7 +98,7 @@ a:active,button:active{opacity:.65}
 .art .pic{background:none}
 @media(max-width:640px){.art{padding:0 0 32px!important}.art .poster{gap:8px}.art .poster .pic{aspect-ratio:4/5}.art .poster .pic img.full{width:100%}.art .poster>div:last-child{padding-inline:max(5vw,16px)}.art .facts{margin-top:8px}}
 .facts dd{text-wrap:balance}
-.headed h1,.headed h2,.headed .opts h3,.headed .wod h3,.headed .wod .f,.headed .moves b,.headed .facts .w dd{font-family:var(--t-head),Montserrat,sans-serif;font-weight:700;letter-spacing:0}
+.headed h1,.headed h2,.headed .opts h3,.headed .wod h3,.headed .wod .f,.headed .moves b,.headed .facts .w dd{font-family:var(--t-head),Montserrat,sans-serif;font-weight:700;letter-spacing:0;text-transform:var(--t-case,none)}
 .headed h2{font-size:clamp(28px,7vw,40px)}.headed .facts .w dd{font-size:clamp(28px,7.4vw,42px)}.headed .opts h3{font-size:22px;line-height:1.25}
 .headed .wod .f{font-size:24px}.headed .moves b{font-size:clamp(32px,8vw,44px)}
 .art .pic{aspect-ratio:auto!important}
