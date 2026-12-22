@@ -74,11 +74,14 @@ const EVENTS = [
 
 {id:"murph",
  name:"Murph",
+ image:"img/murph/header.webp", thumb:"img/murph/square.webp", imageHasName:true,
+ imageAlt:"Murph. Black-and-white portrait of Lt. Michael P. Murphy in front of a darkened American flag.",
+ theme:{bg:"#090A0D", accent:"#B3262E", text:"#FFFFFF", hi:"#FFFFFF", card:"#14233F", cardline:"#33456A", pattern:"img/murph/pattern.webp", font:"Montserrat", head:"Saira"},
  date:"2027-05-29",
  time:"7:30 AM",
  checkIn:"7:00 AM",
  place:"CrossFit Viera",
- about:"Murph is a CrossFit Hero workout performed on Memorial Day/weekend to honor Navy SEAL Lt. Michael Murphy and all those who have made the ultimate sacrifice in service to our country.",
+ about:"Murph is a CrossFit Hero workout performed on Memorial Day weekend to honor Navy SEAL Lt. Michael P. Murphy and all those who have made the ultimate sacrifice in service to our country.",
  workouts:[
   {name:"Murph", format:"For time",
    moves:[{n:"1",move:"Mile run"},{n:"100",move:"Pull-ups"},{n:"200",move:"Push-ups"},{n:"300",move:"Air squats"},{n:"1",move:"Mile run"}],
