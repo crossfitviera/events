@@ -34,7 +34,22 @@ const EVENTS = [
  place:"CrossFit Viera",
  team:"2-person teams, co-ed is fine",
  about:"Join us for SHIELD, the CFV CrossFit event dedicated to recognizing and supporting our local First Responders! Your participation helps us support our local First Responders and their families. Let's give back to those who risk it all for us daily.",
- workoutsHidden:true},
+ workouts:[
+  {name:"Station 1: Bulletproof", format:"10-min AMRAP", moves:[
+   {n:"12/10", move:"Calorie bike"}, {n:"12", move:"Dumbbell snatches"},
+   {n:"100 ft", move:"Farmers carry", note:"Uneven weights"}, {n:"100 ft", move:"Sled push"}],
+   notes:"Wear weight vests. Split reps and distances with your partner."},
+  {name:"Station 2: Ride Along", format:"10-min AMRAP", moves:[
+   {n:"100 m", move:"Team run", note:"Together"}, {n:"14", move:"Handstand push-ups"},
+   {n:"12", move:"Box jump overs", note:"30 / 24 in"}, {n:"100 ft", move:"Buddy carry", note:"Together"}],
+   notes:"Run and buddy carry together. Split all other reps."},
+  {name:"Station 3: Lock & Load", format:"10-min AMRAP", setOf:3, moves:[
+   {n:"12", move:"Lateral burpees", note:"Over the bar"}, {n:"10", move:"Power cleans"}, {n:"4", move:"Rope climbs"},
+   {n:"12", move:"Lateral burpees", note:"Over the bar"}, {n:"10", move:"Front squats"}, {n:"4", move:"Rope climbs"},
+   {n:"12", move:"Lateral burpees", note:"Over the bar"}, {n:"10", move:"Shoulder to overhead"}, {n:"4", move:"Rope climbs"},
+   {n:"12", move:"Lateral burpees", note:"Over the bar"}, {n:"10", move:"Thrusters"}, {n:"4", move:"Rope climbs"},
+   {n:"12", move:"Lateral burpees", note:"Over the bar"}, {n:"10", move:"Power snatches"}, {n:"4", move:"Rope climbs"}],
+   notes:"Group effort, one athlete works at a time. Weight is 135 / 85 lb or less."}]},
 
 {id:"crossfit-open",
  name:"CrossFit Open",

@@ -20,7 +20,7 @@ const video=v=>{
 const vids=a=>a?.length?`<div class="vids">${a.map(video).join('')}</div>`:'';
 
 const wod=w=>`<article class="wod"><h3>${esc(w.name)}</h3><p class="f">${esc(w.format)}</p>${w.cap?`<p>Time cap ${esc(w.cap)}</p>`:''}
-<ul class="moves">${(w.moves||[]).map(m=>`<li><b>${esc(m.n)}</b><span><strong>${esc(m.move)}</strong>${m.note?`<span>${esc(m.note)}</span>`:''}</span></li>`).join('')}</ul>
+<ul class="moves${w.setOf?' sets':''}">${(w.moves||[]).map((m,i)=>`<li${w.setOf?` class="s${Math.floor(i/w.setOf)%2}${i%w.setOf?'':' first'}"`:''}><b>${esc(m.n)}</b><span><strong>${esc(m.move)}</strong>${m.note?`<span>${esc(m.note)}</span>`:''}</span></li>`).join('')}</ul>
 ${w.notes?`<p>${esc(w.notes)}</p>`:''}${w.scaling?`<h4>Scaling options</h4>${list(w.scaling)}`:''}${w.standards?`<h4>Movement standards</h4>${list(w.standards)}`:''}${vids(w.videos)}</article>`;
 
 const opts=o=>`<div class="opts"><h3>${esc(o.title)}</h3>${o.text?`<p>${esc(o.text)}</p>`:''}${o.list?list(o.list,'ul','steps'):''}${o.cards?`<div class="ogrid">${o.cards.map(c=>`<article><h4>${esc(c.name)}</h4>${c.parts.map(([h,...m])=>`<p>${esc(h)}</p>${list(m)}`).join('')}</article>`).join('')}</div>`:''}</div>`;

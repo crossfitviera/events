@@ -123,3 +123,7 @@ a:active,button:active{opacity:.65}
 .labeled .facts dt{font-weight:600;font-size:14px;opacity:.9}.labeled .facts .w dd{font-weight:500}
 .labeled .about{font-size:18px;line-height:1.6}
 .labeled .facts>div:not(.w){border-width:1px}.labeled .top::after,.labeled footer::before{height:1px;background:var(--t-accent)}
+.sets li{padding-block:7px;border:0!important}.sets li.first:not(:first-child){border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)!important;margin-top:8px;padding-top:14px}
+.sets .s0 b{color:var(--t-accent2,var(--hi))}.sets .s1 b{color:var(--t-accent,var(--hi))}
+#s-workouts .moves li{grid-template-columns:clamp(96px,26vw,130px) 1fr}#s-workouts .moves strong{text-wrap:balance}
+@media(max-width:640px){#s-workouts .moves b{font-size:clamp(30px,8vw,36px)}}
