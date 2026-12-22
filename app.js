@@ -23,6 +23,8 @@ const wod=w=>`<article class="wod"><h3>${esc(w.name)}</h3><p class="f">${esc(w.f
 <ul class="moves">${(w.moves||[]).map(m=>`<li><b>${esc(m.n)}</b><span><strong>${esc(m.move)}</strong>${m.note?`<span>${esc(m.note)}</span>`:''}</span></li>`).join('')}</ul>
 ${w.notes?`<p>${esc(w.notes)}</p>`:''}${w.scaling?`<h4>Scaling options</h4>${list(w.scaling)}`:''}${w.standards?`<h4>Movement standards</h4>${list(w.standards)}`:''}${vids(w.videos)}</article>`;
 
+const opts=o=>`<div class="opts"><h3>${esc(o.title)}</h3>${o.text?`<p>${esc(o.text)}</p>`:''}${o.list?list(o.list,'ul','steps'):''}${o.cards?`<div class="ogrid">${o.cards.map(c=>`<article><h4>${esc(c.name)}</h4>${c.parts.map(([h,...m])=>`<p>${esc(h)}</p>${list(m)}`).join('')}</article>`).join('')}</div>`:''}</div>`;
+
 function home(){
   const nx=evs.find(e=>!past(e)),d=nx&&day(nx),left=d?Math.max(0,Math.round((d-today)/864e5)):null;
   return `<header class="dark hero"><div class="in"><div><h1>${YEAR} events</h1><p>Dates, workouts, courses and videos for every CrossFit Viera event.</p></div><img src="img/badge.png" alt="CrossFit Viera" width="900" height="1104"></div></header>
@@ -44,7 +46,7 @@ ${e.sample?'<p class="note">Sample page showing the layout. All details and work
 <div><h1 class="${e.imageHasName?'sr':''}">${esc(e.name)}</h1><dl class="facts">${f.map(x=>`<div class="${x[2]||''}"><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>${e.about?`<p class="about">${esc(e.about)}</p>`:''}</div></div></header>
 ${e.how?`<section class="band green"><div class="in"><h2>How it works</h2>${list(e.how,'ol','steps')}</div></section>`:''}
 ${e.matt?`<section class="band green"><div class="in"><h2>${esc(e.matt.title)}</h2>${e.matt.text?`<p>${esc(e.matt.text)}</p>`:''}${vids([{...e.matt,title:''}])}</div></section>`:''}
-${hasW?`<section class="band" id="s-workouts"><div class="in"><h2>Workouts</h2>${e.workoutsHidden?'<p>Workouts coming soon. Check back here.</p>':e.workouts.map(wod).join('')}</div></section>`:''}
+${hasW?`<section class="band" id="s-workouts"><div class="in"><h2>Workouts</h2>${e.workoutsHidden?'<p>Workouts coming soon. Check back here.</p>':e.workouts.map(wod).join('')+(e.options||[]).map(opts).join('')}</div></section>`:''}
 ${c?`<section class="band green" id="s-course"><div class="in"><h2>The course</h2>${c.distance?`<h3>${esc(c.distance)}</h3>`:''}${c.image?`<img class="course" src="${esc(c.image)}" alt="Course map">`:e.sample?'<div class="slot">Your course map goes here</div>':''}${c.text?`<p>${esc(c.text)}</p>`:''}${c.steps?list(c.steps,'ol','steps'):''}${vids(c.videos)}</div></section>`:''}
 ${e.bring?`<section class="band" id="s-bring"><div class="in"><h2>What to bring</h2>${list(e.bring,'ul','steps')}</div></section>`:''}${foot()}`;
 }

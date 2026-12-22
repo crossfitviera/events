@@ -79,7 +79,22 @@ const EVENTS = [
  checkIn:"7:00 AM",
  place:"CrossFit Viera",
  about:"Murph is a CrossFit Hero workout performed on Memorial Day/weekend to honor Navy SEAL Lt. Michael Murphy and all those who have made the ultimate sacrifice in service to our country.",
- workoutsHidden:true},
+ workouts:[
+  {name:"Murph", format:"For time",
+   moves:[{n:"1",move:"Mile run"},{n:"100",move:"Pull-ups"},{n:"200",move:"Push-ups"},{n:"300",move:"Air squats"},{n:"1",move:"Mile run"}],
+   notes:"Rx: do the reps in this order, without breaking them into rounds, wearing a 20/14 lb vest."}],
+ options:[
+  {title:"Ways to break it up", text:"Same total reps. Every version starts and ends with a 1‑mile run.", cards:[
+   {name:"2016 CF Games", parts:[["5 rounds of","20 pull-ups","40 push-ups","60 squats"]]},
+   {name:"10 Rounder", parts:[["10 rounds of","10 pull-ups","20 push-ups","30 squats"]]},
+   {name:"Cindy", parts:[["20 rounds of","5 pull-ups","10 push-ups","15 squats"]]},
+   {name:"Push-Up Saver", parts:[["20 rounds of","5 push-ups","5 pull-ups","5 push-ups","15 squats"]]},
+   {name:"Leg Saver", parts:[["15 rounds of","5 pull-ups","10 push-ups","20 squats"],["Then 5 rounds of","5 pull-ups","10 push-ups"]]},
+   {name:"Mini Rounds", parts:[["33 rounds of","3 pull-ups","6 push-ups","9 squats"],["Then 1 round of","1 pull-up","2 push-ups","3 squats"]]}]},
+  {title:"First time, or need to scale?", text:"Enjoy the experience. It's not about who can suffer the most. Pick the version that lets you keep moving.", cards:[
+   {name:"Intermediate", parts:[["For time","1-mile run","50 pull-ups","100 push-ups","150 air squats","1-mile run"]]},
+   {name:"Beginner", parts:[["Start with","800-meter run"],["10 rounds of","5 ring rows","10 push-ups","15 air squats"],["Finish with","800-meter run"]]}]},
+  {title:"Thinking about a vest?", text:"You should have:", list:["Unassisted pull-ups and push-ups","A decent to strong pace on the run","The ability to keep the workout moving as intended"]}]},
 
 {id:"beach-workout",
  name:"Beach Workout",

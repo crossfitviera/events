@@ -47,6 +47,12 @@ header,.band,footer{padding-inline:max(5vw,16px)}
 .moves b{font:400 clamp(38px,9vw,54px)/1 Anton,Impact,sans-serif;color:var(--hi)}
 .moves strong{font-size:24px;line-height:1.2;display:block}.moves span span{color:#ddd5d0}
 .wod h4{margin:18px 0 4px;font-size:18px;font-weight:600;color:var(--hi)}
+.opts{margin-top:36px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,30%),1fr));gap:12px;margin-top:16px}
+.ogrid article{background:var(--ink);color:#fff;padding:16px;min-width:0}
+.ogrid h4{margin:0;font-size:20px;line-height:1.2;font-weight:600}
+.ogrid p{color:var(--hi);margin-top:12px;font-weight:600}
+.ogrid ul{list-style:none;padding:0;margin:4px 0 0}.ogrid li{font-size:18px;line-height:1.5;padding:0;margin:0}
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:18px}
 .vid{text-decoration:none;font-weight:500;display:block}
 .scr{aspect-ratio:16/9;background:var(--ink2);display:grid;place-items:center;margin-bottom:8px;border:2px solid var(--green);width:100%}
@@ -83,6 +89,7 @@ a:active,button:active{opacity:.65}
 .themed .facts .w dd{color:var(--t-text);font-weight:400;font-size:clamp(36px,8vw,52px)}
 .themed .facts>div:not(.w){border-top:3px solid var(--t-accent);padding-top:8px}.themed .facts>div:nth-child(odd):not(.w){border-color:var(--t-accent2)}
 .themed .wod{background:color-mix(in srgb,var(--t-bg) 78%,transparent);border:2px solid var(--t-accent2);color:var(--t-text)}
+.themed .ogrid article{background:color-mix(in srgb,var(--t-bg) 78%,transparent);border:2px solid var(--t-accent2);color:var(--t-text)}.themed .ogrid li{font-size:16px}
 .themed .moves strong{font-size:20px;font-weight:700}.themed .moves span span{color:inherit;opacity:.85}.themed .moves li{border-color:color-mix(in srgb,var(--t-text) 25%,transparent)}
 .themed .steps li{font-size:17px}.themed .slot{border-color:var(--t-accent2)}
 .themed footer{border:0;position:relative;color:inherit}.themed footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--edge)}
