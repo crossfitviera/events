@@ -112,3 +112,5 @@ a:active,button:active{opacity:.65}
 .sides b{color:#fff;border:3px solid #fff;border-radius:8px;padding:16px 8px;font-size:clamp(19px,5.4vw,28px);line-height:1.15;font-weight:400}
 .sides i{font-style:normal;color:var(--hi);font-size:22px}
 .headed .wod .f+p{margin-top:8px}.headed h2+p{margin-top:12px}
+.caution .top::after,.caution footer::before{height:10px;background:repeating-linear-gradient(-45deg,#FFC21A 0 12px,#131417 12px 24px)}
+.caution footer{padding-top:44px}

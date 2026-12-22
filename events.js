@@ -129,6 +129,9 @@ const EVENTS = [
 
 {id:"labor-day-workout",
  name:"Labor Day Workout",
+ image:"img/labor-day-workout/main.webp", thumb:"img/labor-day-workout/square.webp", imageHasName:true,
+ imageAlt:"Labor Day Workout. Hard work is coming! A crane lowers a steel sign framed in caution stripes over a job site at sunrise.",
+ theme:{bg:"#1E2024", accent:"#FF7A2B", accent2:"#FFC21A", text:"#FFFFFF", pattern:"img/labor-day-workout/pattern.webp", font:"Montserrat", caution:true},
  date:"2027-09-04",
  time:"8:30 AM",
  checkIn:"8:00 AM",
