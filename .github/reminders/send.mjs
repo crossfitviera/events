@@ -25,7 +25,7 @@ const eastern=t=>new Intl.DateTimeFormat('en-CA',{timeZone:ZONE}).format(t);
 const uuid=s=>{const h=createHash('sha256').update(s).digest('hex');return`${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`};
 const NOBODY='nobody subscribed';
 // Ways to say "everyone subscribed", in order; the next is only tried when OneSignal finds nobody.
-const EVERYONE=[{included_segments:['Subscribed Users']},{included_segments:['Total Subscriptions']},{filters:[{field:'session_count',relation:'>',value:'0'}]}];
+const EVERYONE=[{filters:[{field:'session_count',relation:'>',value:'0'}]},{included_segments:['Total Users']}];
 const auth=()=>{const key=process.env.ONESIGNAL_API_KEY;if(!key)throw new Error('ONESIGNAL_API_KEY is not set in the repository secrets');return{'Content-Type':'application/json',Authorization:'Key '+key}};
 async function push(app,m,extra={}){
   for(const[i,who]of EVERYONE.entries()){
