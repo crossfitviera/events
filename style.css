@@ -127,3 +127,6 @@ a:active,button:active{opacity:.65}
 .sets .s0 b{color:var(--t-accent2,var(--hi))}.sets .s1 b{color:var(--t-accent,var(--hi))}
 #s-workouts .moves li{grid-template-columns:clamp(96px,26vw,130px) 1fr}#s-workouts .moves strong{text-wrap:balance}
 @media(max-width:640px){#s-workouts .moves b{font-size:clamp(30px,8vw,36px)}}
+.remind h2+p{max-width:56ch}.remind .btn{margin-top:16px;border:0;font:600 18px/1.2 Oswald,sans-serif;cursor:pointer;min-height:48px}.remind .btn:disabled{opacity:.55;cursor:default}
+.remind .lnk{background:none;border:0;padding:12px 0;min-height:44px;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.themed .remind .btn{background:var(--hi);color:var(--t-bg);font-family:inherit;font-weight:700;font-size:16px}

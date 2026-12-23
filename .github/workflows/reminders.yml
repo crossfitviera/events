@@ -1,0 +1,35 @@
+name: Event reminders
+# Each morning, hands that day's reminder to OneSignal for delivery at 12:00 PM Eastern. Later runs are backups.
+on:
+  schedule:
+    - cron: '17 11 * * *'
+    - cron: '43 13 * * *'
+    - cron: '23 15 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test sends a test notification to everyone subscribed'
+        type: choice
+        options: [list, test, today]
+        default: list
+permissions:
+  contents: write
+concurrency: event-reminders
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/reminders/send.mjs "$MODE"
+        env:
+          MODE: ${{ inputs.mode || 'today' }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+      - name: Remember what was sent
+        if: always()
+        run: |
+          git add -A .github/reminders
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Log event reminder"
+          git pull --rebase && git push

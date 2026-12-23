@@ -22,6 +22,7 @@ A video uses file:'video/name.mp4', poster:'video/name.jpg' and plays in the pag
 const YEAR = 2027;
 const EMBED_YOUTUBE = false; // turn on once the app is on its own web address
 const SHOW_SAMPLE = false; // turn off before athletes get the app
+const PUSH_APP_ID = ""; // OneSignal App ID; reminders stay hidden until this is filled in
 const EVENTS = [
 {id:"shield",
  name:"SHIELD",
@@ -52,6 +53,7 @@ const EVENTS = [
    notes:"Group effort, one athlete works at a time. Weight is 135 / 85 lb or less."}]},
 
 {id:"crossfit-open",
+ remind:{title:"The CrossFit Open is {days} days away!"},
  name:"CrossFit Open",
  date:"2027-02-17",
  endDate:"2027-03-08",
@@ -169,6 +171,7 @@ const EVENTS = [
  workoutsHidden:true},
 
 {id:"friendsgiving",
+ remind:{title:"Friendsgiving is {days} days away!", text:"Add your dish to the sign-up sheet at the desk. Already on it? See you there!"},
  name:"Friendsgiving",
  image:"img/friendsgiving/main.webp", thumb:"img/friendsgiving/square.webp", imageHasName:true,
  imageAlt:"Friendsgiving. Gather. Give thanks. Community. Cream and orange pumpkins with maple leaves, eucalyptus and gold berries.",
@@ -192,6 +195,7 @@ const EVENTS = [
  workoutsHidden:true},
 
 {id:"christmas-party",
+ remind:{title:"Save the date: CFV's Christmas Party!", text:"{date}, just {days} days away. Dress up and celebrate with us!"},
  name:"CFV's Christmas Party!",
  image:"img/christmas-party/main.webp", thumb:"img/christmas-party/square.webp", imageHasName:true,
  imageAlt:"CFV's Christmas Party! Dress up. Celebrate. Cheers to us. A gold Art Deco Christmas tree with red ornaments between two champagne glasses.",
