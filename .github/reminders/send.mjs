@@ -1,5 +1,5 @@
 // Sends the sign-up reminders at 12:00 PM Eastern, 20, 10 and 5 days before each event.
-// An event's countdown only starts once every earlier event is over. Reads dates from events.js.
+// An event's countdown only starts once every earlier event is over (remindAlways lists exceptions). Reads dates from events.js.
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const LOG=new URL('./sent.json',import.meta.url),SITE='https://crossfitviera.github.io/events/',ZONE='America/New_York',DAYS=[20,10,5];
@@ -15,7 +15,7 @@ export function plan(events){
   const dated=events.filter(e=>e.date).sort((a,b)=>a.date.localeCompare(b.date)),out=[];
   for(const e of dated){
     const cleared=dated.filter(p=>p.date<e.date).map(p=>p.endDate||p.date).sort().pop()||'';
-    for(const n of DAYS){const on=add(e.date,-n);out.push({id:e.id,days:n,on,skip:on<=cleared,...message(e,n)})}
+    for(const n of DAYS){const on=add(e.date,-n);out.push({id:e.id,days:n,on,skip:on<=cleared&&!e.remindAlways?.includes(n),...message(e,n)})}
   }
   return out;
 }

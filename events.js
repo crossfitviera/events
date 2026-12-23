@@ -195,6 +195,7 @@ const EVENTS = [
  workoutsHidden:true},
 
 {id:"christmas-party",
+ remindAlways:[20], // save the date goes out even though the Winter Workout is still ahead
  remind:{title:"Save the date: CFV's Christmas Party!", text:"{date}, just {days} days away. Dress up and celebrate with us!"},
  name:"CFV's Christmas Party!",
  image:"img/christmas-party/main.webp", thumb:"img/christmas-party/square.webp", imageHasName:true,

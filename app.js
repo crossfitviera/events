@@ -54,7 +54,7 @@ const readPush=()=>setPush(OS.User.PushSubscription.optedIn&&Notification.permis
 if(PUSH_APP_ID&&pushState==='wait'&&top===self){
   (window.OneSignalDeferred=window.OneSignalDeferred||[]).push(async o=>{
     try{
-      await o.init({appId:PUSH_APP_ID,serviceWorkerPath:'events/push/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/events/push/'},autoResubscribe:true,notifyButton:{enable:false},promptOptions:{slidedown:{prompts:[]}},welcomeNotification:{title:'Reminders are on',message:"We'll let you know before each CFV event."}});
+      await o.init({appId:PUSH_APP_ID,serviceWorkerPath:'events/push/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/events/push/'},autoResubscribe:true,notifyButton:{enable:false},promptOptions:{slidedown:{prompts:[]}},welcomeNotification:{disable:true}});
       OS=o;o.User.PushSubscription.addEventListener('change',readPush);o.Notifications.addEventListener('permissionChange',readPush);readPush();
     }catch(err){console.warn('Reminders unavailable',err);setPush('fail')}
   });
