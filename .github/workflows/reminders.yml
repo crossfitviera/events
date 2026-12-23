@@ -1,5 +1,5 @@
 name: Event reminders
-# Each morning, hands that day's reminder to OneSignal for delivery at 12:00 PM Eastern. Later runs are backups.
+# Hands reminders due in the next 24 hours to OneSignal, which delivers them on time. Later runs are backups.
 on:
   schedule:
     - cron: '17 11 * * *'

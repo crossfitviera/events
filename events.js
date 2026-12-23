@@ -53,7 +53,8 @@ const EVENTS = [
    notes:"Group effort, one athlete works at a time. Weight is 135 / 85 lb or less."}]},
 
 {id:"crossfit-open",
- remind:{title:"The CrossFit Open is {days} days away!"},
+ remind:{0:{title:"The CrossFit Open starts today!", text:"Join us at the gym for the Open workouts every Friday, starting this Friday, February 19. See you there!"},
+  30:{title:"The CrossFit Open is one month away!"}, 15:{title:"The CrossFit Open is 15 days away!"}, 7:{title:"The CrossFit Open is one week away!"}},
  name:"CrossFit Open",
  date:"2027-02-17",
  endDate:"2027-03-08",
@@ -171,7 +172,10 @@ const EVENTS = [
  workoutsHidden:true},
 
 {id:"friendsgiving",
- remind:{title:"Friendsgiving is {days} days away!", text:"Add your dish to the sign-up sheet at the desk. Already on it? See you there!"},
+ remind:{30:{text:"Bring your appetite and get ready to give thanks together. Food sign-up sheets will be at the desk."},
+  15:{text:"What are you bringing? Add your dish to the sign-up sheet at the desk!"},
+  7:{text:"Final call to add your dish to the sign-up sheet at the desk!"},
+  0:{text:"We start at 6:00 PM at CrossFit Viera. Bring your dish and your appetite. See you there!"}},
  name:"Friendsgiving",
  image:"img/friendsgiving/main.webp", thumb:"img/friendsgiving/square.webp", imageHasName:true,
  imageAlt:"Friendsgiving. Gather. Give thanks. Community. Cream and orange pumpkins with maple leaves, eucalyptus and gold berries.",
@@ -195,8 +199,10 @@ const EVENTS = [
  workoutsHidden:true},
 
 {id:"christmas-party",
- remindAlways:[20], // save the date goes out even though the Winter Workout is still ahead
- remind:{title:"Save the date: CFV's Christmas Party!", text:"{date}, just {days} days away. Dress up and celebrate with us!"},
+ remind:{30:{title:"Save the date: CFV's Christmas Party!", text:"One month away, on Saturday, December 18. Start planning your outfit!"},
+  15:{title:"CFV's Christmas Party is 15 days away!", text:"Trade in the workout clothes for something fancy and celebrate with us!"},
+  7:{title:"CFV's Christmas Party is one week away!", text:"Drinks, great company and everything we accomplished in 2027. Details are in the app!"},
+  0:{title:"CFV's Christmas Party is tonight!", text:"Get dressed up and come celebrate with us. Time and location are in the app!"}},
  name:"CFV's Christmas Party!",
  image:"img/christmas-party/main.webp", thumb:"img/christmas-party/square.webp", imageHasName:true,
  imageAlt:"CFV's Christmas Party! Dress up. Celebrate. Cheers to us. A gold Art Deco Christmas tree with red ornaments between two champagne glasses.",
