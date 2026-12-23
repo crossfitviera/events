@@ -22,7 +22,7 @@ A video uses file:'video/name.mp4', poster:'video/name.jpg' and plays in the pag
 const YEAR = 2027;
 const EMBED_YOUTUBE = false; // turn on once the app is on its own web address
 const SHOW_SAMPLE = false; // turn off before athletes get the app
-const PUSH_APP_ID = ""; // OneSignal App ID; reminders stay hidden until this is filled in
+const PUSH_APP_ID = "3b7d09cf-42f6-41f7-aa43-bfc17bae0059"; // OneSignal App ID; reminders stay hidden until this is filled in
 const EVENTS = [
 {id:"shield",
  name:"SHIELD",
