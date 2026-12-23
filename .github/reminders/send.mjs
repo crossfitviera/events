@@ -23,27 +23,39 @@ export function plan(events){
 export function noon(d){for(const h of[16,17]){const t=new Date(`${d}T${h}:00:00Z`);if(new Intl.DateTimeFormat('en-US',{timeZone:ZONE,hour:'numeric',hourCycle:'h23'}).format(t)==='12')return t}}
 const eastern=t=>new Intl.DateTimeFormat('en-CA',{timeZone:ZONE}).format(t);
 const uuid=s=>{const h=createHash('sha256').update(s).digest('hex');return`${h.slice(0,8)}-${h.slice(8,12)}-4${h.slice(13,16)}-a${h.slice(17,20)}-${h.slice(20,32)}`};
-async function push(app,m,extra){
-  const key=process.env.ONESIGNAL_API_KEY;if(!key)throw new Error('ONESIGNAL_API_KEY is not set in the repository secrets');
-  const q=await fetch('https://api.onesignal.com/notifications',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Key '+key},
-    body:JSON.stringify({app_id:app,target_channel:'push',included_segments:['Subscribed Users'],headings:{en:m.title},contents:{en:m.text},url:SITE+(m.id?'#'+m.id:''),chrome_web_icon:SITE+'img/icon-192.png',ttl:86400,...extra})});
-  const b=await q.json().catch(()=>({}));
-  if(q.ok&&b.id)return b.id;
-  if(q.ok&&/not subscribed|no subscri/i.test(JSON.stringify(b.errors||'')))return 'nobody subscribed';
-  throw new Error(`OneSignal answered ${q.status}: ${JSON.stringify(b)}`);
+const NOBODY='nobody subscribed';
+// Ways to say "everyone subscribed", in order; the next is only tried when OneSignal finds nobody.
+const EVERYONE=[{included_segments:['Subscribed Users']},{included_segments:['Total Subscriptions']},{filters:[{field:'session_count',relation:'>',value:'0'}]}];
+const auth=()=>{const key=process.env.ONESIGNAL_API_KEY;if(!key)throw new Error('ONESIGNAL_API_KEY is not set in the repository secrets');return{'Content-Type':'application/json',Authorization:'Key '+key}};
+async function push(app,m,extra={}){
+  for(const[i,who]of EVERYONE.entries()){
+    const key=extra.idempotency_key?{idempotency_key:uuid(extra.idempotency_key+'|'+i)}:{};
+    const q=await fetch('https://api.onesignal.com/notifications',{method:'POST',headers:auth(),
+      body:JSON.stringify({app_id:app,target_channel:'push',...who,headings:{en:m.title},contents:{en:m.text},url:SITE+(m.id?'#'+m.id:''),chrome_web_icon:SITE+'img/icon-192.png',ttl:86400,...extra,...key})});
+    const b=await q.json().catch(()=>({}));
+    console.log('Audience',JSON.stringify(who),'->',q.status,JSON.stringify(b));
+    if(q.ok&&b.id)return b.id;
+    if(!/not subscribed|no subscri|segment/i.test(JSON.stringify(b.errors||'')))throw new Error(`OneSignal answered ${q.status}: ${JSON.stringify(b)}`);
+  }
+  return NOBODY;
 }
 async function main(){
   const{EVENTS,PUSH_APP_ID}=load(),mode=process.argv[2];
   if(mode==='list'){for(const r of plan(EVENTS))console.log(r.skip?'skip':'send',r.on,'|',r.id,r.days,'|',r.title,'|',r.text);return}
   if(!PUSH_APP_ID){console.log('Reminders are not set up yet.');return}
-  if(mode==='test'){console.log('Test sent:',await push(PUSH_APP_ID,{title:'CFV event reminders are working!',text:'This is a test. Tap to open the events app.'}));return}
+  if(mode==='test'){
+    const g=await fetch(`https://api.onesignal.com/apps/${PUSH_APP_ID}/segments`,{headers:auth()});console.log('Audiences:',g.status,((await g.json().catch(()=>({}))).segments||[]).map(x=>x.name).join(', '));
+    const id=await push(PUSH_APP_ID,{title:'CFV event reminders are working!',text:'This is a test. Tap to open the events app.'});
+    if(id===NOBODY)throw new Error('OneSignal says nobody is subscribed, so nothing was sent.');
+    console.log('Test sent:',id);return}
   const now=new Date(),today=eastern(now),sent=existsSync(LOG)?JSON.parse(readFileSync(LOG)):{};
   if(now>noon(today).getTime()+9*36e5){console.log('Too late in the day to send.');return}
   for(const r of plan(EVENTS).filter(r=>r.on===today&&!r.skip)){
     const k=`${r.id} ${r.days} days ${r.on}`;if(sent[k]){console.log('Already sent:',k);continue}
     const at=noon(today);
-    sent[k]=await push(PUSH_APP_ID,r,{idempotency_key:uuid(k),...(at>now?{send_after:at.toISOString()}:{})});
-    writeFileSync(LOG,JSON.stringify(sent,null,1)+'\n');console.log('Scheduled:',k,sent[k]);
+    const id=await push(PUSH_APP_ID,r,{idempotency_key:k,...(at>now?{send_after:at.toISOString()}:{})});
+    if(id===NOBODY){console.log('Nobody is subscribed yet:',k);continue}
+    sent[k]=id;writeFileSync(LOG,JSON.stringify(sent,null,1)+'\n');console.log('Scheduled:',k,sent[k]);
   }
 }
 if(process.argv[1]&&import.meta.url.endsWith(process.argv[1].split('/').pop()))await main();
